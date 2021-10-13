@@ -1,4 +1,3 @@
-# **Cond Object**
 Apply different customization sets to a bar if the condition supplied succeeds.
 The condition string must be composed of three values separated by spaces:
 
