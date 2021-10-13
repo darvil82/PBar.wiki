@@ -144,6 +144,15 @@ mybar.colorset = pbar.ColorSet.DARVIL
 mybar.text = "Doing stuff!"
 ```
 
+### **conditions**
+
+One or more conditions to check before each time the bar draws.
+If one succeeds, the specified customization sets will be applied to the bar.
+
+To create a condition, use `pbar.Cond`.
+
+
+
 ## Methods
 
 In order to control the way the bar behaves on the screen, use the next methods:
