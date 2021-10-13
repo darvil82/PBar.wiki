@@ -1,4 +1,3 @@
-# **taskWrapper function decorator**
 The `taskWrapper` decorator will automatically change the prange of the progress bar depending on the number of function calls inside the decorated function. This will also call the `PBar.step()` method after each function call processed. Example:
 ```py
 @taskWrapper(PBar(), locals())
