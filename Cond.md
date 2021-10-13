@@ -6,7 +6,7 @@ The condition string must be composed of three values separated by spaces:
 2. Comparison operator (`==`, `!=`, `>`, `<`, `>=`, `<=`)
 3. Value
 
-#### Example:
+#### Example
 ```py
 condHalf = Cond("percentage >= 50", colorset=ColorSet.DARVIL)
 condError = Cond("text == 'error'", colorset=ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
