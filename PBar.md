@@ -8,113 +8,126 @@ mybar = pbar.PBar()
 
 Note that the object constructor provides many arguments (all optional) for configuring the bar when constructing it:
 
-- **prange**: This tuple will specify the range of two values to display in the progress bar.
+### **prange**
 
-  	- `PBar.prangeFromFile()` will get the range from the number of lines of a file.
+This tuple will specify the range of two values to display in the progress bar.
 
-
-- **text**: String to show in the progress bar.
-
-
-- **size**: Tuple that specifies the width and height of the bar.
+- `PBar.prangeFromFile()` will get the range from the number of lines of a file.
 
 
-- **position**: Tuple containing the position (X and Y axles of the center) of the progress bar on the terminal.
+### **text**
 
-	- If an axis value is `center`, the bar will be positioned at the center of the terminal on that axis.
-	- Negative values will position the bar at the other side of the terminal.
-	- `pbar.barHelper()` can be useful for deciding the position.
+String to show in the progress bar.
 
-- **charset**: Set of characters to use when drawing the progress bar.
+### **size**
 
-	- To use one of the included sets, use any of the constant values in `pbar.CharSet`. Keep in mind that some fonts might not have
-	the characters used in some charsets.
+Tuple that specifies the width and height of the bar.
 
-	- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom characters.
-	- Custom character set dictionary:
 
-		```py
-		CharSetEntry = {
-			"empty":	" ",
-			"full":		" ",
-			"vert": {
-				"right":	" ",
-				"left":		" "
-			},
-			"horiz": {
-				"top":		" ",
-				"bottom":	" "
-			},
-			"corner": {
-				"tleft":	" ",
-				"tright":	" ",
-				"bleft":	" ",
-				"bright":	" "
-			}
+### **position**
+
+Tuple containing the position (X and Y axles of the center) of the progress bar on the terminal.
+
+- If an axis value is `center`, the bar will be positioned at the center of the terminal on that axis.
+- Negative values will position the bar at the other side of the terminal.
+- `pbar.barHelper()` can be useful for deciding the position.
+
+### **charset**
+
+Set of characters to use when drawing the progress bar.
+
+- To use one of the included sets, use any of the constant values in `pbar.CharSet`. Keep in mind that some fonts might not have
+the characters used in some charsets.
+
+- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom characters.
+- Custom character set dictionary:
+
+	```py
+	CharSetEntry = {
+		"empty":	" ",
+		"full":		" ",
+		"vert": {
+			"right":	" ",
+			"left":		" "
+		},
+		"horiz": {
+			"top":		" ",
+			"bottom":	" "
+		},
+		"corner": {
+			"tleft":	" ",
+			"tright":	" ",
+			"bleft":	" ",
+			"bright":	" "
 		}
-		```
+	}
+	```
 
-		Note: It is not needed to specify all the keys and values.
+	> It is not needed to specify all the keys and values.
 
 
-- **colorset**: Set of colors to use when drawing the progress bar.
+### **colorset**
 
-	- To use one of the included sets, use any of the constant values in `pbar.ColorSet`.
+Set of colors to use when drawing the progress bar.
 
-	- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom colors.
-	- Custom color set dictionary:
+- To use one of the included sets, use any of the constant values in `pbar.ColorSet`.
 
-		```py
-		ColorSetEntry = {
-			"empty":	None,
-			"full":		None,
-			"vert":	{
-				"left":		None,
-				"right":	None
-			},
-			"horiz": {
-				"top":		None,
-				"bottom":	None
-			},
-			"corner": {
-				"tleft":	None,
-				"tright":	None,
-				"bleft":	None,
-				"bright":	None
-			},
-			"text":	{
-				"inside":	None,
-				"right":	None,
-				"left":		None,
-				"title":	None,
-				"subtitle":	None
-			}
+- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom colors.
+- Custom color set dictionary:
+
+	```py
+	ColorSetEntry = {
+		"empty":	None,
+		"full":		None,
+		"vert":	{
+			"left":		None,
+			"right":	None
+		},
+		"horiz": {
+			"top":		None,
+			"bottom":	None
+		},
+		"corner": {
+			"tleft":	None,
+			"tright":	None,
+			"bleft":	None,
+			"bright":	None
+		},
+		"text":	{
+			"inside":	None,
+			"right":	None,
+			"left":		None,
+			"title":	None,
+			"subtitle":	None
 		}
-		```
+	}
+	```
 
-		Note: It is not needed to specify all the keys and values.
+	> It is not needed to specify all the keys and values.
 
-		Note: The colors can also be specified as a string with a HEX value (`#1af` | `#a0b1c2`), or an HTML color name (`red`, `yellow`, `turquoise`, etc...).
+	> The colors can also be specified as a string with a HEX value (`#1af` | `#a0b1c2`), or an HTML color name (`red`, `yellow`, `turquoise`, etc...).
 
 
-- **formatset**: Formatting used when displaying the strings in different places around the bar.
+### **formatset**
 
-	- To use one of the included sets, use any of the constant values in `pbar.FormatSet`.
+Formatting used when displaying the strings in different places around the bar.
 
-	- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom formatting.
-	- Custom formatset dictionary:
+- To use one of the included sets, use any of the constant values in `pbar.FormatSet`.
 
-		```py
-		FormatSetEntry = {
-			"inside":	"",
-			"right":	"",
-			"left":		"",
-			"title":	"",
-			"subtitle":	""
-		}
-		```
+- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom formatting.
+- Custom formatset dictionary:
 
-		Note: It is not needed to specify all the keys and values.
+	```py
+	FormatSetEntry = {
+		"inside":	"",
+		"right":	"",
+		"left":		"",
+		"title":	"",
+		"subtitle":	""
+	}
+	```
+
+	> It is not needed to specify all the keys and values.
 
 	- Available formatting keys:
 		- `<percentage>`:	Percentage of the bar.
@@ -130,15 +143,20 @@ mybar.colorset = pbar.ColorSet.DARVIL
 mybar.text = "Doing stuff!"
 ```
 
+## Methods
+
 In order to control the way the bar behaves on the screen, use the next methods:
 
 - `PBar.draw()`:		Prints the progress bar on screen.
 - `PBar.step()`:		Add a specified step number to the first value in prange of the bar, then draw the bar.
 - `PBar.clear()`:	Clears the progress bar from the screen.
 
+
+### Elapsed Time
 The PBar object also counts the time that passed since the object constructed. This elapsed time can be displayed on the bar itself (by using FormatSets that use it), and can be obtained with the `PBar.etime` property, which returns a float.
 
 This elapsed time counter can be resetted by calling the `PBar.resetETime()` method.
 
+### Classmethods
 There's a **classmethod** available:
 - `PBar.fromConfig()`:	Return a PBar object created with the configuration of the PBar/dict object given.
