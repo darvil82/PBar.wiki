@@ -6,6 +6,8 @@ import pbar
 mybar = pbar.PBar()
 ```
 
+
+## Properties
 Note that the object constructor provides many arguments (all optional) for configuring the bar when constructing it:
 
 ### **prange**
