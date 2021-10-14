@@ -106,7 +106,7 @@ Set of colors to use when drawing the progress bar.
 
 	> It is not needed to specify all the keys and values.
 
-	> The colors can also be specified as a string with a HEX value (`#1af` | `#a0b1c2`), or an HTML color name (`red`, `yellow`, `turquoise`, etc...).
+	> The colors can be specified as RGB tuples (`(255, 255, 255)`), a string with a HEX value (`#1af` | `#a0b1c2`), or an HTML color name (`red`, `yellow`, `turquoise`, etc...).
 
 
 ### **formatset**
