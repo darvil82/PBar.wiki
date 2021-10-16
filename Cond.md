@@ -10,7 +10,7 @@ The condition string must be composed of three values separated by spaces:
 - Note: The "custom" operator `<-` stands for the attribute key containing the value.
 
 
-### Examples:
+### Examples
 
 ```py
 condHalf = Cond("percentage >= 50", colorset=ColorSet.DARVIL)
