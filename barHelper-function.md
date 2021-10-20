@@ -1,7 +1,7 @@
 Draw a bar helper on screen indefinitely until the user exits.
 Returns the position of the bar helper. Example:
 ```py
-barHelper()
+barHelper(("center", -1), (20, 10))
 ```
 
 ![image](https://user-images.githubusercontent.com/48654552/138014678-a3b16994-eb78-4c4a-9aa6-d74c92bcda0b.png)
