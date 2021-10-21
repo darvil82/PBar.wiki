@@ -1,0 +1,21 @@
+In order to display all the simple graphics that you see on the terminal, this library uses the `Term` class, which provides methods and constants that may help when formatting text, or changing some aspects of the terminal, such as setting the color of the cursor, enable/disable blink mode, change the position, etc...
+
+## Constants
+
+Strings which are basically the terminal escape sequences.
+For more information, please check the documentation available. [Microsoft documentation.](https://docs.microsoft.com/windows/console/console-virtual-terminal-sequences)
+
+
+## Methods
+
+Functions to provide an easier way to generate sequences.
+
+- `Term.size()`: Returns the size of the terminal as a tuple (X, Y).
+- `Term.pos()`: Set the position of the cursor on the terminal. This coordinates are relative to `Term.CURSOR_HOME`, which is the top left corner `(0, 0)`. An offset can be supplied too.
+- `Term.color()`: Set the color of the cursor (The text that the cursor will draw) as an RGB tuple (R, G, B), with values from 0 to 255. It is possible to specify whether the color should appear on the background or foreground.
+- `Term.moveHoriz()`: Move the cursor on the horizontal axis of the terminal. Supports negative numbers.
+- `Term.moveVert()`: Move the cursor on the vertical axis of the terminal. Supports negative numbers.
+- `Term.clear()`: Shortcut for `Term.CLEAR_ALL`, `Term.CLEAR_SCROLL` and `Term.CURSOR_HOME`. (Functionally the same as the `clear` command.)
+- `Term.margin()`: Sets the top and bottom margins of the terminal. Use `None` for default margins. The content inside this areas will never change, even after scrolling the buffer.
+- `Term.scroll()`: Scroll the terminal buffer. Supports negative numbers.
+- `Term.fill()`: Fill the terminal screen with the character specified.
