@@ -144,12 +144,26 @@ mybar.colorset = pbar.ColorSet.DARVIL
 mybar.text = "Doing stuff!"
 ```
 
+
 ### **conditions**
 
 One or more conditions to check before each time the bar draws.
 If one succeeds, the specified customization sets will be applied to the bar.
 
 To create a condition, use `pbar.Cond`.
+
+
+### **gfrom**
+
+Place from where the full part of the bar will grow:
+
+- `auto`:		Will automatically select between `left` and `bottom` depending on the size of the bar.
+- `left`:		Grow from the left side.
+- `right`:		Grow from the right side.
+- `top`:		Grow from the top.
+- `bottom`:		Grow from the bottom.
+- `centerX`:	Grow from the center horizontally.
+- `centerY`:	Grow from the center vertically.
 
 
 
