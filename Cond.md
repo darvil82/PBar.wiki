@@ -13,8 +13,8 @@ The condition string must be composed of three values separated by spaces:
 ### Examples
 
 ```py
-condHalf = Cond("percentage >= 50", colorset=ColorSet.DARVIL)
-condError = Cond("text == 'error'", colorset=ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
+condHalf = Cond("percentage >= 50", ColorSet.DARVIL)
+condError = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
 mybar = PBar(conditions=(condHalf, condError))
 ```
 
