@@ -202,7 +202,7 @@ It is also possible to configure the bar from it's properties:
 	- `PBar.position`
 	- `PBar.conditions`
 	- `PBar.config`
-- Only Read
+- Read only
 	- `PBar.etime`
 
 ### config
