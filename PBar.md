@@ -6,7 +6,7 @@ mybar = pbar.PBar()
 ```
 
 
-## Properties
+## Arguments
 Note that the object constructor provides many arguments (all optional) for configuring the bar when constructing it:
 
 ### **prange**
@@ -184,3 +184,92 @@ This elapsed time counter can be resetted by calling the `PBar.resetETime()` met
 ### Classmethods
 There's a **classmethod** available:
 - `PBar.fromConfig()`:	Return a PBar object created with the configuration of the PBar/dict object given.
+
+
+
+## Properties
+
+It is also possible to configure all properties of the bar from it's properties:
+
+- Writable
+	- `PBar.prange`
+	- `PBar.percentage`
+	- `PBar.text`
+	- `PBar.colorset`
+	- `PBar.charset`
+	- `PBar.formatset`
+	- `PBar.size`
+	- `PBar.position`
+	- `PBar.conditions`
+	- `PBar.config`
+- Only Read
+	- `PBar.etime`
+
+### config
+
+A dictionary which contains all important properties of the bar, which can be shared to another PBar object by using `PBar.fromConfig()`, or by just using `PBar.config`. This is how the config of a default bar looks like (in version 1.12.1):
+```py
+{
+	'prange': (0, 1),
+	'text': '',
+	'size': (20, 1),
+	'position': (51, 30),
+	'colorset': ColorSet({
+		'empty': (255, 77, 77),
+		'full': (21, 242, 141),
+		'vert': {
+			'left': (255, 255, 255),
+			'right': (255, 255, 255)
+		},
+		'horiz': {
+			'top': (255, 255, 255),
+			'bottom': (255, 255, 255)
+		},
+		'corner': {
+			'tleft': (255, 255, 255),
+			'tright': (255, 255, 255),
+			'bleft': (255, 255, 255),
+			'bright': (255, 255, 255)
+		},
+		'text': {
+			'inside': (255, 255, 255),
+			'right': (255, 255, 255),
+			'left': (255, 255, 255),
+			'title': (255, 255, 255),
+			'subtitle': (255, 255, 255)
+		}
+	})
+	'charset': CharSet({
+		'empty': '░',
+		'full': '█',
+		'vert': {
+			'right': '│',
+			'left': '│'
+		},
+		'horiz': {
+			'top': '─',
+			'bottom': '─'
+		},
+		'corner': {
+			'tleft': '┌',
+			'tright': '┐',
+			'bleft': '└',
+			'bright': '┘'
+		}
+	}),
+	'formatset': FormatSet({
+		'inside': '',
+		'right': '<percentage>%',
+		'left': '',
+		'title': '<text>',
+		'subtitle': ''
+	}),
+	'conditions': (),
+	'gfrom': 'auto',
+	'enabled': True
+}
+```
+
+### etime
+
+The elapsed time since the bar created. This can be reset by using the `PBar.resetETime()` method.
