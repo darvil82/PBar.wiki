@@ -201,9 +201,16 @@ It is also possible to configure the bar from it's properties:
 	- `PBar.size`
 	- `PBar.position`
 	- `PBar.conditions`
+	- `PBar.enabled`
 	- `PBar.config`
 - Read only
 	- `PBar.etime`
+
+
+### enabled
+
+Boolean which enables/disables bar output to the terminal.
+
 
 ### config
 
@@ -269,6 +276,7 @@ A dictionary which contains all important properties of the bar, which can be sh
 	'enabled': True
 }
 ```
+
 
 ### etime
 
