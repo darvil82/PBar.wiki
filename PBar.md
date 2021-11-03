@@ -189,7 +189,7 @@ There's a **classmethod** available:
 
 ## Properties
 
-It is also possible to configure all properties of the bar from it's properties:
+It is also possible to configure the bar from it's properties:
 
 - Writable
 	- `PBar.prange`
