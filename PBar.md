@@ -33,39 +33,6 @@ Tuple containing the position (X and Y axles of the center) of the progress bar 
 - Negative values will position the bar at the other side of the terminal.
 - `pbar.barHelper()` can be useful for deciding the position.
 
-### **charset**
-
-Set of characters to use when drawing the progress bar.
-
-- To use one of the included sets, use any of the constant values in `pbar.CharSet`. Keep in mind that some fonts might not have
-the characters used in some charsets.
-
-- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom characters.
-- Custom character set dictionary:
-
-	```py
-	CharSetEntry = {
-		"empty":	" ",
-		"full":		" ",
-		"vert": {
-			"right":	" ",
-			"left":		" "
-		},
-		"horiz": {
-			"top":		" ",
-			"bottom":	" "
-		},
-		"corner": {
-			"tleft":	" ",
-			"tright":	" ",
-			"bleft":	" ",
-			"bright":	" "
-		}
-	}
-	```
-
-	> It is not needed to specify all the keys and values.
-
 
 ### **colorset**
 
@@ -107,6 +74,40 @@ Set of colors to use when drawing the progress bar.
 	> It is not needed to specify all the keys and values.
 
 	> The colors can be specified as RGB tuples (`(255, 255, 255)`), a string with a HEX value (`#1af` | `#a0b1c2`), or an HTML color name (`red`, `yellow`, `turquoise`, etc...).
+
+
+### **charset**
+
+Set of characters to use when drawing the progress bar.
+
+- To use one of the included sets, use any of the constant values in `pbar.CharSet`. Keep in mind that some fonts might not have
+the characters used in some charsets.
+
+- Since this value is just a dictionary, it is possible to use custom sets, which should specify the custom characters.
+- Custom character set dictionary:
+
+	```py
+	CharSetEntry = {
+		"empty":	" ",
+		"full":		" ",
+		"vert": {
+			"right":	" ",
+			"left":		" "
+		},
+		"horiz": {
+			"top":		" ",
+			"bottom":	" "
+		},
+		"corner": {
+			"tleft":	" ",
+			"tright":	" ",
+			"bleft":	" ",
+			"bright":	" "
+		}
+	}
+	```
+
+	> It is not needed to specify all the keys and values.
 
 
 ### **formatset**
