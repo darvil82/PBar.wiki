@@ -27,3 +27,5 @@ def myTasks():
 Each of those comments will be displayed on the progress bar.
 
 > **Note:** Multi-line statements are not supported inside a function decorated by `taskWrapper`.
+
+> **Note:** It is only possible to send keyword arguments to the decorated function.
