@@ -158,13 +158,13 @@ To create a condition, use `pbar.Cond`.
 
 Place from where the full part of the bar will grow:
 
-- `auto`:		Will automatically select between `left` and `bottom` depending on the size of the bar.
-- `left`:		Grow from the left side.
-- `right`:		Grow from the right side.
-- `top`:		Grow from the top.
-- `bottom`:		Grow from the bottom.
-- `centerX`:	Grow from the center horizontally.
-- `centerY`:	Grow from the center vertically.
+- `pbar.Gfrom.AUTO`:		Will automatically select between `pbar.Gfrom.LEFT` and `pbar.Gfrom.BOTTOM` depending on the size of the bar.
+- `pbar.Gfrom.LEFT`:		Grow from the left side.
+- `pbar.Gfrom.RIGHT`:		Grow from the right side.
+- `pbar.Gfrom.TOP`:			Grow from the top.
+- `pbar.Gfrom.BOTTOM`:		Grow from the bottom.
+- `pbar.Gfrom.CENTER_X`:	Grow from the center horizontally.
+- `pbar.Gfrom.CENTER_Y`:	Grow from the center vertically.
 
 
 
