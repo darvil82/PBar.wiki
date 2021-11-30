@@ -13,7 +13,7 @@ Functions to provide an easier way to generate sequences.
 - `Term.size()`: Returns the size of the terminal as a tuple (X, Y).
 - `Term.pos()`: Set the position of the cursor on the terminal. This coordinates are relative to `Term.CURSOR_HOME`, which is the top left corner `(0, 0)`. An offset can be supplied too.
 - `Term.posRel()`: Move the cursor to a relative position. (Shortcut for `Term.moveHoriz` and `Term.moveVert`) Negative values are supported.
-- `Term.color()`: Set the color of the cursor (The text that the cursor will draw) as an RGB tuple (R, G, B), with values from 0 to 255. It is possible to specify whether the color should appear on the background or foreground.
+- `Term.color()`: Set the color of the cursor (The text that the cursor will draw) by specifying a tuple with RGB values, a HTML color name, or a hex string. It is possible to specify whether the color should appear on the background or foreground.
 - `Term.moveHoriz()`: Move the cursor on the horizontal axis of the terminal. Supports negative numbers.
 - `Term.moveVert()`: Move the cursor on the vertical axis of the terminal. Supports negative numbers. If the `cr` arg is `True`, a carriage return will be done too.
 - `Term.clear()`: Shortcut for `Term.CLEAR_ALL`, `Term.CLEAR_SCROLL` and `Term.CURSOR_HOME`. (Functionally the same as the `clear` command.)
