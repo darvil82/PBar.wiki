@@ -19,16 +19,24 @@ Functions to provide an easier way to generate sequences.
 - `Term.margin()`: Sets the top and bottom margins of the terminal. Use `None` for default margins. The content inside this areas will never change, even after scrolling the buffer.
 - `Term.scroll()`: Scroll the terminal buffer. Supports negative numbers.
 - `Term.fill()`: Fill the terminal screen with the character specified.
-- `Term.formatString()`: Add format to the string supplied by wrapping text with special characters:
-	- `*`:	Bold.
-	- `_`: Italic.
-	- `~`: Strikethrough.
-	- `-`: Underline.
-	- `´`: Blink.
-	- `|`: Invert.
-	- `#`: Dim.
-	- `@`: Invisible.
+- `Term.formatString()`: Add format to the string supplied by wrapping text with special characters and sequences:
 
-	Note: Some of this sequences might not work properly on some terminal emulators.
+	- Text formatting:
+		- `*`: Bold.
+		- `_`: Italic.
+		- `~`: Strikethrough.
+		- `-`: Underline.
+		- `´`: Blink.
+		- `|`: Invert.
+		- `#`: Dim.
+		- `@`: Invisible.
 
-	Note: When disabling `Dim`, bold will also be disabled.
+	- Text coloring:
+		- Specify a color by using the `<[mode=]color>` syntax.
+		- `mode` should be `fg` (foreground) or `bg` (background). Use this to decide where to apply the color.
+		- `color` can be be specified by typing a HTML color name, comma separated RGB values, or a hex string (including `#`).
+		- Use `<reset>` to reset the text formatting.
+
+	> **Note:** Some of this sequences might not work properly on some terminal emulators.
+
+	> **Note:** When disabling `Dim`, bold will also be disabled.
