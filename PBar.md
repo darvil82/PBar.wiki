@@ -167,7 +167,7 @@ Place from where the full part of the bar will grow:
 - `pbar.Gfrom.CENTER_Y`:	Grow from the center vertically.
 
 
-## **inverted**
+### **inverted**
 
 If `True`, the bar will be drawn from the end to the beginning.
 
@@ -208,6 +208,8 @@ It is also possible to configure the bar from it's properties:
 	- `PBar.position`
 	- `PBar.conditions`
 	- `PBar.enabled`
+	- `PBar.gfrom`
+	- `PBar.inverted`
 	- `PBar.config`
 - Read only
 	- `PBar.etime`
@@ -279,6 +281,7 @@ A dictionary which contains all important properties of the bar, which can be sh
 	}),
 	'conditions': (),
 	'gfrom': 'auto',
+	'inverted': False,
 	'enabled': True
 }
 ```
