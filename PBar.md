@@ -167,6 +167,11 @@ Place from where the full part of the bar will grow:
 - `pbar.Gfrom.CENTER_Y`:	Grow from the center vertically.
 
 
+## **inverted**
+
+If `True`, the bar will be drawn from the end to the beginning.
+
+
 
 ## Methods
 
