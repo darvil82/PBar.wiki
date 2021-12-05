@@ -1,4 +1,8 @@
-The `taskWrapper` decorator will automatically change the prange of the progress bar depending on the quantity of function and method calls inside the functions. Increments to the next step on every function and method call. Example:
+The `taskWrapper` decorator will automatically change the prange of the progress bar depending on the quantity of function and method calls inside the functions. Increments to the next step on every function and method call.
+
+The returned function will have `barObj` in its signature.
+
+Example:
 
 ```py
 import time
