@@ -21,3 +21,5 @@ In this example, there are three function calls inside the decorated function. `
 
 Function arguments:
 - **overwriteRange**: If True, overwrites the prange of the bar.
+
+> **Note:** Multi-line statements are not supported inside a function decorated by `taskWrapper` at the moment.
