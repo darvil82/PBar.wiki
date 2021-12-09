@@ -20,9 +20,10 @@ This tuple will specify the range of two values to display in the progress bar.
 
 String to show in the progress bar.
 
+
 ### **size**
 
-Tuple that specifies the width and height of the bar.
+Tuple that specifies the width and height of the bar. Negative values will set the size to the space between the bar and the terminal edge (`-1` will stick to the edge).
 
 
 ### **position**
@@ -177,9 +178,10 @@ If `True`, the bar will be drawn from the end to the beginning.
 
 In order to control the way the bar behaves on the screen, use the next methods:
 
-- `PBar.draw()`:		Prints the progress bar on screen.
-- `PBar.step()`:		Add a specified step number to the first value in prange of the bar, then draw the bar.
+- `PBar.draw()`:	Prints the progress bar on screen.
+- `PBar.step()`:	Add a specified step number to the first value in prange of the bar, then draw the bar.
 - `PBar.clear()`:	Clears the progress bar from the screen.
+- `PBar.computedValues()`:	Returns the computed position and size.
 
 
 ### Elapsed Time
@@ -222,67 +224,56 @@ Boolean which enables/disables bar output to the terminal.
 
 ### config
 
-A dictionary which contains all important properties of the bar, which can be shared to another PBar object by using `PBar.fromConfig()`, or by just using `PBar.config`. This is how the config of a default bar looks like (in version 1.12.1):
+A dictionary which contains all important properties of the bar, which can be shared to another PBar object by using `PBar.fromConfig()`, or by just using `PBar.config`. This is how the config of a default bar looks like (in version 1.15):
 ```py
 {
-	'prange': (0, 1),
-	'text': '',
-	'size': (20, 1),
-	'position': (51, 30),
-	'colorset': ColorSet({
-		'empty': (255, 77, 77),
-		'full': (21, 242, 141),
-		'vert': {
-			'left': (255, 255, 255),
-			'right': (255, 255, 255)
-		},
-		'horiz': {
-			'top': (255, 255, 255),
-			'bottom': (255, 255, 255)
-		},
-		'corner': {
-			'tleft': (255, 255, 255),
-			'tright': (255, 255, 255),
-			'bleft': (255, 255, 255),
-			'bright': (255, 255, 255)
-		},
-		'text': {
-			'inside': (255, 255, 255),
-			'right': (255, 255, 255),
-			'left': (255, 255, 255),
-			'title': (255, 255, 255),
-			'subtitle': (255, 255, 255)
-		}
-	})
-	'charset': CharSet({
-		'empty': '░',
-		'full': '█',
-		'vert': {
-			'right': '│',
-			'left': '│'
-		},
-		'horiz': {
-			'top': '─',
-			'bottom': '─'
-		},
-		'corner': {
-			'tleft': '┌',
-			'tright': '┐',
-			'bleft': '└',
-			'bright': '┘'
-		}
-	}),
-	'formatset': FormatSet({
-		'inside': '',
-		'right': '<percentage>%',
-		'left': '',
-		'title': '<text>',
-		'subtitle': ''
-	}),
-	'conditions': (),
-	'gfrom': 'auto',
-	'inverted': False,
-	'enabled': True
+    "prange": (0, 1),
+    "text": "",
+    "size": (20, 1),
+    "position": ("center", "center"),
+    "colorset": ColorSet(
+        {
+            "empty": "#FF4D4D",
+            "full": "#15F28D",
+            "vert": {"left": "white", "right": "white"},
+            "horiz": {"top": "white", "bottom": "white"},
+            "corner": {
+                "tleft": "white",
+                "tright": "white",
+                "bleft": "white",
+                "bright": "white",
+            },
+            "text": {
+                "inside": "white",
+                "right": "white",
+                "left": "white",
+                "title": "white",
+                "subtitle": "white",
+            },
+        }
+    ),
+    "charset": CharSet(
+        {
+            "empty": "░",
+            "full": "█",
+            "vert": {"right": "│", "left": "│"},
+            "horiz": {"top": "─", "bottom": "─"},
+            "corner": {"tleft": "┌", "tright": "┐", "bleft": "└", "bright": "┘"},
+        }
+    ),
+    "formatset": FormatSet(
+        {
+            "inside": "<percentage>%",
+            "right": "",
+            "left": "",
+            "title": "<text>",
+            "subtitle": "",
+        }
+    ),
+    "conditions": (),
+	"gfrom": <Gfrom.AUTO: 1>,
+    "inverted": False,
+    "enabled": True,
 }
 ```
 

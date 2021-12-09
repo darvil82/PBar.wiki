@@ -20,6 +20,7 @@ Functions to provide an easier way to generate sequences.
 - `Term.margin()`: Sets the top and bottom margins of the terminal. Use `None` for default margins. The content inside this areas will never change, even after scrolling the buffer.
 - `Term.scroll()`: Scroll the terminal buffer. Supports negative numbers.
 - `Term.fill()`: Fill the terminal screen with the character specified.
+- `Term.SeqMgr()`: Context manager for alternating different terminal sequences. By default, it changes to a new buffer, moves to the home position, and saves the cursor position.
 - `Term.formatString()`: Add format to the string supplied by wrapping text with special characters and sequences:
 
 	- Text formatting:
@@ -41,3 +42,4 @@ Functions to provide an easier way to generate sequences.
 	> **Note:** Some of this sequences might not work properly on some terminal emulators.
 
 	> **Note:** When disabling `Dim`, bold will also be disabled.
+- `Term.flash()`: Flashes the terminal screen. The number of screen flashes and the delay between them can be specified.

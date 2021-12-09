@@ -1,5 +1,8 @@
-Apply different customization sets to a bar if the condition supplied succeeds.
-Text comparisons are case insensitive.
+Apply different customization sets to a bar, or call a callback if the condition supplied succeeds. Text comparisons are case insensitive.
+
+The callback function will be called with the PBar object that will use this Cond.
+
+<br>
 
 The condition string must be composed of three values separated by spaces:
 
@@ -15,6 +18,7 @@ The condition string must be composed of three values separated by spaces:
 ```py
 condHalf = Cond("percentage >= 50", ColorSet.DARVIL)
 condError = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
+condWaiting = Cond("etime >= 10", callback=myFunction)
 mybar = PBar(conditions=(condHalf, condError))
 ```
 

@@ -1,5 +1,5 @@
 Draw a bar helper on screen indefinitely until the user exits.
-Returns the position of the bar helper. Example:
+Returns the computed position and size of the bar helper. Example:
 ```py
 barHelper(("center", -1), (20, 10))
 ```
