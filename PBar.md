@@ -181,6 +181,7 @@ In order to control the way the bar behaves on the screen, use the next methods:
 - `PBar.draw()`:	Prints the progress bar on screen.
 - `PBar.step()`:	Add a specified step number to the first value in prange of the bar, then draw the bar.
 - `PBar.clear()`:	Clears the progress bar from the screen.
+- `PBar.done()`:	Set the progress bar to 100% and draw it.
 - `PBar.computedValues()`:	Returns the computed position and size.
 
 
