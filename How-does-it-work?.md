@@ -227,7 +227,7 @@ pbar.gen.BarContent(pbar.Gfrom.CENTER_Y)(
 [1B░░░░░
 [5D
 [1B
-[7A		// move the cursor up 5 lines (this moves it exactly to the center)
+[7A		// move the cursor up 7 lines (this moves it exactly to the center)
 [38;2;21;242;141m█████		// start drawing center
 [5D		// move the cursor 5 columns to the left
 [1B█████		// move the cursor 1 line down, and draw chars
