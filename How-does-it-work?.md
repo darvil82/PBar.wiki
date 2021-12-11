@@ -272,6 +272,11 @@ When clearing the bar, we esentially redraw it, but instead we use empty sets. W
 `b._genClearedBar()` is the method that generates the cleared bar (remember that @'s are spaces):
 
 ```py
+b._genClearedBar(*b._oldValues)		# _oldValues contains the old position, size, and formatset
+```
+This returns:
+
+```c++
 [18;63f@@@@@@@@@@@@@@
 [18;49f@@@
 [17;40f@@@@@@@@@@@@@@@@@@@@@@
@@ -281,8 +286,51 @@ When clearing the bar, we esentially redraw it, but instead we use empty sets. W
 
 Hey, that was easy!
 
-> Note that the cleared bar will only generate if the boolen `b._isOnScreen` is `True`.
+> Note that the cleared bar will only generate if the boolean `b._isOnScreen` is `True`.
 
----
+As an important note, the bar is cleared at its old position (even if it is the same) each time the bar needs to draw. This allows the bar to move to any position without leaving its trace on screen.
 
-### More on the way!
+
+### Positioning and size
+
+Both the position and size values need to be computed each time the bar draws, because the size of the terminal can change at any moment.
+
+For example, my bar has a position set to `("center", "center")`, which will move it exactly to the center of the terminal. It's also got a size of `(20, 1)`, so, 20 characters wide, and 1 character high. (Remember that these values represent the size of the *content* of the bar, not the total shape)
+
+When drawing the bar, these values are computed into this:
+
+|   Value  |      User value      | Computed value |
+|:--------:|:--------------------:|:--------------:|
+| Position | ("center", "center") | (47, 12)       |
+| Size     | (20, 1)              | (20, 1)        |
+
+You can see how the size remains unchanged. This is because the size doesn't need to be modified at all, because the bar can fit the current terminal size.
+
+The position is basically where the top left corner of the bar should appear.
+
+You can see this in a more visual way with the `pbar.barHelper()` function:
+
+![image](https://user-images.githubusercontent.com/48654552/145685305-0733aa53-f9ba-4dd6-aecc-cd8734ab29c8.png)
+
+> Note how the position axles indicators (the orange lines) meet up at the top left corner.
+
+We need to make sure the offset of the size of the bar is applied to the position, otherwise the bar would appear like this:
+
+![image](https://user-images.githubusercontent.com/48654552/145685399-833ec9d3-6ab3-4762-b2d1-fa518b101955.png)
+
+We also need to make sure the bar is *always* inside the terminal, this means that, if the position supplied exceeds the size of the terminal, we need to account with that and make sure the bar is inside.
+
+Checking the size is important too, because, if the size of the bar is larger than the terminal, we need to limit the maximum size of the bar.
+
+This last check didn't exist before the version 1.15. The bar would break entirely if it couldn't fit.
+
+Lets now try with these values:
+
+![image](https://user-images.githubusercontent.com/48654552/145685580-91e2d84a-92ea-4195-83cf-8bb66895d53c.png)
+
+|   Value  |      User value      | Computed value |
+|:--------:|:--------------------:|:--------------:|
+| Position | ("center", "center") | (47, 12)       |
+| Size     | (-1, -1)             | (112, 21)      |
+
+Remember that negative size values will set the size to the space between the edge of the terminal, and the bar. `-1` will basically set it's size to the maximum possible (The size of the terminal).
