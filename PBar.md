@@ -155,17 +155,29 @@ If one succeeds, the specified customization sets will be applied to the bar.
 To create a condition, use `pbar.Cond`.
 
 
-### **gfrom**
+### **contentg**
 
-Place from where the full part of the bar will grow:
+Content generator used for drawing the progress indicator. You may access these throught the `pbar.ContentGens` class. These are the generators available by default:
 
-- `pbar.Gfrom.AUTO`:		Will automatically select between `pbar.Gfrom.LEFT` and `pbar.Gfrom.BOTTOM` depending on the size of the bar.
-- `pbar.Gfrom.LEFT`:		Grow from the left side.
-- `pbar.Gfrom.RIGHT`:		Grow from the right side.
-- `pbar.Gfrom.TOP`:			Grow from the top.
-- `pbar.Gfrom.BOTTOM`:		Grow from the bottom.
-- `pbar.Gfrom.CENTER_X`:	Grow from the center horizontally.
-- `pbar.Gfrom.CENTER_Y`:	Grow from the center vertically.
+- `Auto`: Select between Left or Bottom depending on the size of the bar.
+- `Left`
+- `Right`
+- `CenterX`: Generate the content of a bar from the center on the X axis.
+- `Bottom`
+- `Top`
+- `CenterY`: Generate the content of a bar from the center on the Y axis.
+- `TopLeft`
+- `TopRight`
+- `BottomLeft`
+- `BottomRight`
+- `Center`: Generate the content of a bar from the center.
+
+Note that it is possible to specify your own functions. If you want to, check out
+the "Content generators" page.
+
+```py
+mybar = pbar.PBar(contentg=pbar.ContentGens.Center)
+```
 
 
 ### **inverted**
@@ -190,10 +202,6 @@ The PBar object also counts the time that passed since the object constructed. T
 
 This elapsed time counter can be resetted by calling the `PBar.resetETime()` method.
 
-### Classmethods
-There's a **classmethod** available:
-- `PBar.fromConfig()`:	Return a PBar object created with the configuration of the PBar/dict object given.
-
 
 
 ## Properties
@@ -211,9 +219,8 @@ It is also possible to configure the bar from it's properties:
 	- `PBar.position`
 	- `PBar.conditions`
 	- `PBar.enabled`
-	- `PBar.gfrom`
+	- `PBar.contentg`
 	- `PBar.inverted`
-	- `PBar.config`
 - Read only
 	- `PBar.etime`
 
@@ -221,62 +228,6 @@ It is also possible to configure the bar from it's properties:
 ### enabled
 
 Boolean which enables/disables bar output to the terminal.
-
-
-### config
-
-A dictionary which contains all important properties of the bar, which can be shared to another PBar object by using `PBar.fromConfig()`, or by just using `PBar.config`. This is how the config of a default bar looks like (in version 1.15):
-```py
-{
-    "prange": (0, 1),
-    "text": "",
-    "size": (20, 1),
-    "position": ("center", "center"),
-    "colorset": ColorSet(
-        {
-            "empty": "#FF4D4D",
-            "full": "#15F28D",
-            "vert": {"left": "white", "right": "white"},
-            "horiz": {"top": "white", "bottom": "white"},
-            "corner": {
-                "tleft": "white",
-                "tright": "white",
-                "bleft": "white",
-                "bright": "white",
-            },
-            "text": {
-                "inside": "white",
-                "right": "white",
-                "left": "white",
-                "title": "white",
-                "subtitle": "white",
-            },
-        }
-    ),
-    "charset": CharSet(
-        {
-            "empty": "░",
-            "full": "█",
-            "vert": {"right": "│", "left": "│"},
-            "horiz": {"top": "─", "bottom": "─"},
-            "corner": {"tleft": "┌", "tright": "┐", "bleft": "└", "bright": "┘"},
-        }
-    ),
-    "formatset": FormatSet(
-        {
-            "inside": "<percentage>%",
-            "right": "",
-            "left": "",
-            "title": "<text>",
-            "subtitle": "",
-        }
-    ),
-    "conditions": (),
-	"gfrom": <Gfrom.AUTO: 1>,
-    "inverted": False,
-    "enabled": True,
-}
-```
 
 
 ### etime
