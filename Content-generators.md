@@ -110,7 +110,7 @@ def center(bar: pbar.gen.BContentGenMgr) -> str:
 	)
 ```
 
-The `bar.fill()` method basically a method that fills the bar with the given string multiplied by the width of the bar. Example:
+The `bar.fill()` method basically fills the bar with the given string multiplied by the width of the bar (Basically the same as doing `bar.iterRows("c"*bar.width)`). Example:
 
 ```py
 @pbar.ContentGens.register
