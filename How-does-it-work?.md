@@ -14,6 +14,7 @@ b = pbar.PBar(
 b.draw()
 ```
 With the result:
+
 ![image](https://user-images.githubusercontent.com/48654552/145660683-6162d4ee-7609-4a12-b3bc-2bb274eb37f3.png)
 
 This is the default bar with its formatset changed (so it displays text at the top and bottom), and a different prange.
@@ -188,7 +189,7 @@ Returned string:
 [38;2;255;77;77m░░░░░░░░░░░░░░
 ```
 
-Do note that, since there are multiple ways of generating the bar, the output can be different. For example, this is a bar with a different size and Gfrom:
+Do note that, since there are multiple ways of generating the bar, the output can be different. For example, this is a bar with a different size and content generator:
 
 ![image](https://user-images.githubusercontent.com/48654552/145681143-ee7b691c-fc93-41a6-af2b-deb5c789e21d.png)
 
