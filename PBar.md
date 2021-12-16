@@ -172,8 +172,8 @@ Content generator used for drawing the progress indicator. You may access these 
 - `BottomRight`
 - `Center`: Generate the content of a bar from the center.
 
-Note that it is possible to specify your own functions. If you want to, check out
-the "Content generators" page.
+Note that it is possible to specify your own generators. If you want to, check out
+the [Content generators](https://github.com/DarviL82/PBar/wiki/Content-generators) page.
 
 ```py
 mybar = pbar.PBar(contentg=pbar.ContentGens.Center)
