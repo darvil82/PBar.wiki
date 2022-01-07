@@ -25,14 +25,23 @@ String to show in the progress bar.
 
 Tuple that specifies the width and height of the bar. Negative values will set the size to the space between the bar and the terminal edge (`-1` will stick to the edge).
 
+> **Example:** `(20, -1)` will set the width to 20 characters and the height to the terminal height.
+
 
 ### **position**
 
 Tuple containing the position (X and Y axles of the center) of the progress bar on the terminal.
 
-- If an axis value is `center`, the bar will be positioned at the center of the terminal on that axis.
-- Negative values will position the bar at the other side of the terminal.
+- The position can be an integer (which will specify an absolute position) or a string, which may specify special positions:
+	- Usage: `type[number]`. The number will specify the relative position from the point specified by the type.
+	- Types:
+		- `c`: Center of the terminal.
+		- `r`: Position of the cursor.
+
+- Using integer negative values will position the bar at the other side of the terminal.
 - `pbar.barHelper()` can be useful for deciding the position.
+
+> **Example:** `("r", 0)` will set the bar at the top, but positioned like the cursor on the X axis.
 
 
 ### **colorset**
@@ -183,6 +192,11 @@ mybar = pbar.PBar(contentg=pbar.ContentGens.Center)
 ### **inverted**
 
 If `True`, the bar will be drawn from the end to the beginning.
+
+
+### **centered**
+
+If `True`, the bar will be centered around the position specified by `position`.
 
 
 
