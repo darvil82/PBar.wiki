@@ -168,18 +168,18 @@ To create a condition, use `pbar.Cond`.
 
 Content generator used for drawing the progress indicator. You may access these throught the `pbar.ContentGens` class. These are the generators available by default:
 
-- `Auto`: Select between Left or Bottom depending on the size of the bar.
-- `Left`
-- `Right`
-- `CenterX`: Generate the content of a bar from the center on the X axis.
-- `Bottom`
-- `Top`
-- `CenterY`: Generate the content of a bar from the center on the Y axis.
-- `TopLeft`
-- `TopRight`
-- `BottomLeft`
-- `BottomRight`
-- `Center`: Generate the content of a bar from the center.
+- `auto`: Select between Left or Bottom depending on the size of the bar.
+- `left`
+- `right`
+- `center_x`: Generate the content of a bar from the center on the X axis.
+- `bottom`
+- `top`
+- `center_y`: Generate the content of a bar from the center on the Y axis.
+- `top_left`
+- `top_right`
+- `bottom_left`
+- `bottom_right`
+- `center`: Generate the content of a bar from the center.
 
 Note that it is possible to specify your own generators. If you want to, check out
 the [Content generators](https://github.com/DarviL82/PBar/wiki/Content-generators) page.

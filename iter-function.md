@@ -15,3 +15,4 @@ Function arguments:
 - **bar**: PBar object to use.
 - **length**: Length of the object to iterate over. (Use this if you don't know the length of the iterable.)
 - **clear**: Clear the progress bar after finishing the iteration.
+- **set_title**: Set the title of the progress bar to the string representation of each yielded value.
