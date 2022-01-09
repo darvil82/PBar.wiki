@@ -10,20 +10,20 @@ For more information, please check the documentation available. [Microsoft docum
 
 Functions to provide an easier way to generate sequences.
 
-- `Term.getSize()`: Returns the size of the terminal as a tuple (X, Y). Returns `False` if couldn't get the size.
-- `Term.getPos()`: Get the cursor position on the terminal as a tuple (X, Y). Returns `(-1, -1)` if not supported.
-- `Term.setPos()`: Set the position of the cursor on the terminal. This coordinates are relative to `Term.CURSOR_HOME`, which is the top left corner `(0, 0)`. An offset can be supplied too.
-- `Term.setPosRel()`: Move the cursor to a relative position. (Shortcut for `Term.moveHoriz` and `Term.moveVert`) Negative values are supported.
+- `Term.get_size()`: Returns the size of the terminal as a tuple (X, Y). Returns `False` if couldn't get the size.
+- `Term.get_pos()`: Get the cursor position on the terminal as a tuple (X, Y). Returns `(-1, -1)` if not supported.
+- `Term.set_pos()`: Set the position of the cursor on the terminal. This coordinates are relative to `Term.CURSOR_HOME`, which is the top left corner `(0, 0)`. An offset can be supplied too.
+- `Term.set_pos_rel()`: Move the cursor to a relative position. (Shortcut for `Term.move_horiz` and `Term.move_vert`) Negative values are supported.
 - `Term.color()`: Set the color of the cursor (The text that the cursor will draw) by specifying a tuple with RGB values, a HTML color name, or a hex string. It is possible to specify whether the color should appear on the background or foreground.
-- `Term.moveHoriz()`: Move the cursor on the horizontal axis of the terminal. Supports negative numbers.
-- `Term.moveVert()`: Move the cursor on the vertical axis of the terminal. Supports negative numbers. If the `cr` arg is `True`, a carriage return will be done too.
+- `Term.move_horiz()`: Move the cursor on the horizontal axis of the terminal. Supports negative numbers.
+- `Term.move_vert()`: Move the cursor on the vertical axis of the terminal. Supports negative numbers. If the `cr` arg is `True`, a carriage return will be done too.
 - `Term.clear()`: Shortcut for `Term.CLEAR_ALL`, `Term.CLEAR_SCROLL` and `Term.CURSOR_HOME`. (Functionally the same as the `clear` command.)
 - `Term.margin()`: Sets the top and bottom margins of the terminal. Use `None` for default margins. The content inside this areas will never change, even after scrolling the buffer.
 - `Term.scroll()`: Scroll the terminal buffer. Supports negative numbers.
 - `Term.fill()`: Fill the terminal screen with the character specified.
-- `Term.SeqMgr()`: Context manager for alternating different terminal sequences. By default, it changes to a new buffer, moves to the home position, and saves the cursor position.
-- `Term.SetScrollLimit()`: Context manager for setting the vertical scroll limit of the terminal. When the cursor reaches this limit, it will scroll the screen buffer up.
-- `Term.formatString()`: Add format to the string supplied by wrapping text with special characters and sequences:
+- `Term.set_scroll_limit()`: Set the vertical scroll limit of the terminal. When the cursor reaches this limit, it will scroll the screen buffer up.
+- `Term.SeqMgr()`: Context manager for alternating different terminal sequences.
+- `Term.style_format()`: Add format to the string supplied by wrapping text with special characters and sequences:
 
 	- Text formatting:
 		- `*`: Bold.

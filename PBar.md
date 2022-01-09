@@ -13,7 +13,7 @@ Note that the object constructor provides many arguments (all optional) for conf
 
 This tuple will specify the range of two values to display in the progress bar.
 
-- `PBar.prangeFromFile()` will get the range from the number of lines of a file.
+- `PBar.prange_from_file()` will get the range from the number of lines of a file.
 
 
 ### **text**
@@ -39,7 +39,7 @@ Tuple containing the position (X and Y axles of the center) of the progress bar 
 		- `r`: Position of the cursor.
 
 - Using integer negative values will position the bar at the other side of the terminal.
-- `pbar.barHelper()` can be useful for deciding the position.
+- `pbar.bar_helper()` can be useful for deciding the position.
 
 > **Example:** `("r", 0)` will set the bar at the top, but positioned like the cursor on the X axis.
 
@@ -208,13 +208,13 @@ In order to control the way the bar behaves on the screen, use the next methods:
 - `PBar.step()`:	Add a specified step number to the first value in prange of the bar, then draw the bar.
 - `PBar.clear()`:	Clears the progress bar from the screen.
 - `PBar.done()`:	Set the progress bar to 100% and draw it.
-- `PBar.computedValues()`:	Returns the computed position and size.
+- `PBar.computed_values()`:	Returns the computed position and size.
 
 
 ### Elapsed Time
 The PBar object also counts the time that passed since the object constructed. This elapsed time can be displayed on the bar itself (by using FormatSets that use it), and can be obtained with the `PBar.etime` property, which returns a float.
 
-This elapsed time counter can be resetted by calling the `PBar.resetETime()` method.
+This elapsed time counter can be resetted by calling the `PBar.reset_etime()` method.
 
 
 
@@ -235,6 +235,7 @@ It is also possible to configure the bar from it's properties:
 	- `PBar.enabled`
 	- `PBar.contentg`
 	- `PBar.inverted`
+	- `PBar.centered`
 - Read only
 	- `PBar.etime`
 
@@ -246,4 +247,10 @@ Boolean which enables/disables bar output to the terminal.
 
 ### etime
 
-The elapsed time since the bar created. This can be reset by using the `PBar.resetETime()` method.
+The elapsed time since the bar created. This can be reset by using the `PBar.reset_etime()` method.
+
+
+## Additional Information
+
+If text is being sent to the terminal while drawing, the progress bar will still show correctly, even if the screen is scrolling. This is done thanks to the stdout controller that pbar replaces from the default one.
+This may slowly reduce the performance of text output. If you want to disable this behavior, use the `pbar.bar.recover_stdout()` function.

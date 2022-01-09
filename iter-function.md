@@ -12,6 +12,6 @@ The progress of the bar will be modified after each value yielded. Then, when fi
 
 Function arguments:
 - **iterable (required)**: Iterable object to iterate over.
-- **barObj**: PBar object to use.
+- **bar**: PBar object to use.
 - **length**: Length of the object to iterate over. (Use this if you don't know the length of the iterable.)
 - **clear**: Clear the progress bar after finishing the iteration.

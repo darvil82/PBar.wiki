@@ -1,4 +1,4 @@
-Apply different customization sets to a bar, or call a callback if the condition supplied succeeds. Text comparisons are case insensitive.
+Apply different customization options to a bar, or call a callback if the condition supplied succeeds. Text comparisons are case insensitive.
 
 The callback function will be called with the PBar object that will use this Cond.
 
@@ -16,10 +16,13 @@ The condition string must be composed of three values separated by spaces:
 ### Examples
 
 ```py
+def my_callback(bar):
+	bar.text = "Done!"
+
 condHalf = Cond("percentage >= 50", ColorSet.DARVIL)
 condError = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
-condWaiting = Cond("etime >= 10", callback=myFunction)
-mybar = PBar(conditions=(condHalf, condError))
+condWaiting = Cond("etime >= 10", callback=my_callback)
+mybar = PBar(conditions=(condHalf, condError, condWaiting))
 ```
 
 Only using Cond to change the style of the bar:
