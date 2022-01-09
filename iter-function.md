@@ -1,5 +1,4 @@
-Yield all the values of the given iterable, while stepping
-the progress bar.
+Yield all the values of the given iterable, while stepping the progress bar.
 
 ```py
 for x in pbar.iter(range(100)):
