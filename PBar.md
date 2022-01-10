@@ -260,9 +260,7 @@ Note that the original stdout object is still stored in `pbar.utils.Stdout.origi
 
 ### Set scrolling limit
 
-Sometimes you may want to display the progress bar relative to the cursor, while preventing the text getting to the edge of the screen. Like in this example:
-
-https://user-images.githubusercontent.com/48654552/148692560-87e005f7-076a-48cc-9ae9-4c168ee040bc.mp4
+Sometimes you may want to display the progress bar relative to the cursor, while preventing the text getting to the edge of the screen. [Like in this example](https://user-images.githubusercontent.com/48654552/148692560-87e005f7-076a-48cc-9ae9-4c168ee040bc.mp4).
 
 You can see how pbar leaves a small space at the bottom, allowing the bar to stay there.
 
