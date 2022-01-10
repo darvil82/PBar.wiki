@@ -252,5 +252,23 @@ The elapsed time since the bar created. This can be reset by using the `PBar.res
 
 ## Additional Information
 
+### Stdout replacement
+
 If text is being sent to the terminal while drawing, the progress bar will still show correctly, even if the screen is scrolling. This is done thanks to the stdout controller that pbar replaces from the default one.
 This may slowly reduce the performance of text output. If you want to disable this behavior, use the `pbar.bar.recover_stdout()` function.
+Note that the original stdout object is still stored in `pbar.utils.Stdout.original`.
+
+### Set scrolling limit
+
+Sometimes you may want to display the progress bar relative to the cursor, while preventing the text getting to the edge of the screen. Like in this example:
+
+https://user-images.githubusercontent.com/48654552/148692560-87e005f7-076a-48cc-9ae9-4c168ee040bc.mp4
+
+You can see how pbar leaves a small space at the bottom, allowing the bar to stay there.
+
+In order to do this, you can use the `pbar.Term.set_scroll_limit()` function to specify the number of lines to keep from the bottom of the screen.
+The `pbar.Term.SeqMgr` context manager can also set this limit.
+
+### Redrawing on buffer scrolling
+
+By default, all the progress bars are redrawn when the terminal buffer is scrolled. As mentioned above, this is done to make the progress bar show correctly without leaving any traces. However, if you want to disable this behavior on specific bars, you can set the `PBar._redraw_on_scroll` property to `False`. This may be useful when using terminal margins (which can be modified easily with `Term.margin()`).
