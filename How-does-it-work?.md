@@ -312,7 +312,7 @@ We need to make sure the offset of the size of the bar is applied to the positio
 
 ![image](https://user-images.githubusercontent.com/48654552/145685399-833ec9d3-6ab3-4762-b2d1-fa518b101955.png)
 
-> The bar can actually be displayed like this by setting it's `centered` property to `True`.
+> The bar can actually be displayed like this by setting it's `centered` property to `False`.
 
 We also need to make sure the bar is *always* inside the terminal, this means that, if the position supplied exceeds the size of the terminal, we need to account with that and make sure the bar is inside.
 
