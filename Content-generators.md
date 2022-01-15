@@ -150,6 +150,5 @@ def _(bar: pbar.gen.BContentGenMgr) -> str:
 mybar = pbar.PBar(contentg=bbar.ContentGens.Cool_generator)
 ```
 
-> **Note:** The first letter of the attribute names will always be uppercase.
 
 The `ContentGens` class has a `get_gens()` method that returns a tuple with all the registered generators (including the defaults).
