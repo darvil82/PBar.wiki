@@ -373,7 +373,7 @@ utils.Stdout.add_trigger(lambda c: PBar._redraw_with_offset(self, c))
 
 ### Setting an scroll limit for the screen
 
-`pbar.Term.set_scroll_limit()` allows to set a limit for when the screen buffer should scroll, instead of just when the text reaches reaches the button.
+`pbar.Term.set_scroll_limit()` allows to set a limit for when the screen buffer should scroll, instead of just when the text reaches the button.
 This was used in the example above, in which you can see how the bar stays at the bottom while everything is scrolling.
 
 This function is esentialy setting the `scroll_limit` property of our stdout class.
