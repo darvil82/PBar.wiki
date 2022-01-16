@@ -11,6 +11,10 @@ The condition string must be composed of three values separated by spaces:
 3. Value
 
 - Note: The "custom" operator `<-` stands for the attribute key containing the value.
+If the property of the bar is a number, a range object can be specified to check for with the `{start[..end][..step]}` syntax.
+
+> Note that the range syntax is only supported with the `<-` operator.
+
 
 
 ### Examples
@@ -19,7 +23,7 @@ The condition string must be composed of three values separated by spaces:
 def my_callback(bar):
 	bar.text = "Done!"
 
-condHalf = Cond("percentage >= 50", ColorSet.DARVIL)
+condHalf = Cond("percentage <- {50..56}", ColorSet.DARVIL, times=1) # only check once if the percentage is between 50 and 56
 condError = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
 condWaiting = Cond("etime >= 10", callback=my_callback)
 mybar = PBar(conditions=(condHalf, condError, condWaiting))
