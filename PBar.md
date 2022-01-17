@@ -141,10 +141,11 @@ Formatting used when displaying the strings in different places around the bar.
 
 	- Available formatting keys:
 		- `<percentage>`:	Percentage of the bar.
-		- `<range1>`:		First value of the prange.
-		- `<range2>`:		Second value of the prange.
-		- `<text>`:			Text selected in the `text` property/arg.
+		- `<prange1>`:		First value of the prange.
+		- `<prange2>`:		Second value of the prange.
 		- `<etime>`:		Elapsed time since the bar created.
+		- `<rtime>`:		Remaining time until the bar reaches 100%.
+		- `<text>`:			Text selected in the `text` property/arg.
 
 Do note that this arguments are also available as object properties:
 ```py
@@ -213,6 +214,8 @@ In order to control the way the bar behaves on the screen, use the next methods:
 The PBar object also counts the time that passed since the object constructed. This elapsed time can be displayed on the bar itself (by using FormatSets that use it), and can be obtained with the `PBar.etime` property, which returns a float.
 
 This elapsed time counter can be resetted by calling the `PBar.reset_etime()` method.
+
+It is also possible to get the aproximated remaining time until the bar reaches 100%, with the `PBar.rtime` property, which returns a float too.
 
 
 
