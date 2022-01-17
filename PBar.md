@@ -255,7 +255,7 @@ The elapsed time since the bar created. This can be reset by using the `PBar.res
 
 ### Stdout replacement
 
-If text is being sent to the terminal while drawing, the progress bar will still show correctly, even if the screen is scrolling. This is done thanks to the stdout controller that pbar replaces from the default one.
+If text is being sent to the terminal while drawing, the progress bar will still show correctly, even if the screen is scrolling. This is done thanks to the stdout controller that pbar replaces from the default one. This behavior can be disabled by setting the `enabled` property of `pbar.utils.Stdout` to `False`.
 
 > Note that the original stdout object is still stored in `sys.stdout.original`.
 
