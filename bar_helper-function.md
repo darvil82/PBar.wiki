@@ -10,7 +10,7 @@ bar_helper(my_bar)
 
 ![image](https://user-images.githubusercontent.com/48654552/138014678-a3b16994-eb78-4c4a-9aa6-d74c92bcda0b.png)
 
-Function arguments:
+### Function arguments:
 - **bar**: PBar object to use.
 
 The only purpose of `bar_helper` is bring a way to preview the position of the bar quickly.

@@ -1,19 +1,30 @@
-Apply different customization options to a bar, or call a callback if the condition supplied succeeds. Text comparisons are case insensitive.
+Apply different customization options to a bar, or call a callback if the condition supplied succeeds.
 
-The callback function will be called with the PBar object that will use this Cond.
 
-<br>
+### Function arguments
+
+- **condition (required)**: string of the form `attrib operator value`
+- **colorset**: ColorSetEntry to apply to the bar
+- **charset**: CharSetEntry to apply to the bar
+- **formatset**: FormatSetEntry to apply to the bar
+- **contentg**: BContentGen to apply to the bar
+- **callback**: The callback function that will be called with the PBar object that will use this Cond.
+- **times**: The maximum number of times the condition will be checked. `-1` (or any negative number) will make the condition be checked any number of times.
+
+
+#### The condition format
 
 The condition string must be composed of three values separated by spaces:
 
-1. Attribute key (Formatting keys for `pbar.FormatSet`)
+1. Attribute key (formatting keys for a [FormatSet](https://github.com/DarviL82/PBar/wiki/PBar#formatset))
 2. Comparison operator (`==`, `!=`, `>`, `<`, `>=`, `<=`, `<-`)
 3. Value
 
-- Note: The "custom" operator `<-` stands for the attribute key containing the value.
-If the property of the bar is a number, a range object can be specified to check for with the `{start[..end][..step]}` syntax.
+- Note: The "custom" operator `<-` stands for the attribute key containing the value. If the property of the bar is a number, a range object can be specified to check for with the `{start[..end][..step]}` syntax.
 
-> Note that the range syntax is only supported with the `<-` operator.
+> Note that the range syntax is only supported with the `<-` operator and when the attribute key is a number. If this is not the case, the range will be treated as a regular string to check against.
+
+> All string comparisons are case insensitive.
 
 
 
@@ -23,10 +34,10 @@ If the property of the bar is a number, a range object can be specified to check
 def my_callback(bar):
 	bar.text = "Done!"
 
-condHalf = Cond("percentage <- {50..56}", ColorSet.DARVIL, times=1) # only check once if the percentage is between 50 and 56
-condError = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
-condWaiting = Cond("etime >= 10", callback=my_callback)
-mybar = PBar(conditions=(condHalf, condError, condWaiting))
+cond_half = Cond("percentage <- {50..56}", ColorSet.DARVIL, times=1) # only check once if the percentage is between 50 and 56
+cond_error = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
+cond_aiting = Cond("etime >= 10", callback=my_callback)
+mybar = PBar(conditions=(cond_half, cond_error, cond_aiting))
 ```
 
 Only using Cond to change the style of the bar:
