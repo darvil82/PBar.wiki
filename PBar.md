@@ -13,8 +13,6 @@ Note that the object constructor provides many arguments (all optional) for conf
 
 This tuple will specify the range of two values to display in the progress bar.
 
-- `PBar.prange_from_file()` will get the range from the number of lines of a file.
-
 
 ### **text**
 
