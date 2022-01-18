@@ -144,7 +144,9 @@ Formatting used when displaying the strings in different places around the bar.
 		- `<prange1>`:		First value of the prange.
 		- `<prange2>`:		Second value of the prange.
 		- `<etime>`:		Elapsed time since the bar created.
+		- `<etimef>`:		Same, formatted as `%M:%S`.
 		- `<rtime>`:		Remaining time until the bar reaches 100%.
+		- `<rtimef>`:		Same, formatted as `%M:%S`.
 		- `<text>`:			Text selected in the `text` property/arg.
 
 Do note that this arguments are also available as object properties:
