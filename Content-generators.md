@@ -147,7 +147,7 @@ def _(bar: pbar.gen.BContentGenMgr) -> str:
 	"""My custom bar content generator."""
 	...
 
-mybar = pbar.PBar(contentg=bbar.ContentGens.Cool_generator)
+mybar = pbar.PBar(contentg=bbar.ContentGens.cool_generator)
 ```
 
 
