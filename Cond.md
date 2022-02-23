@@ -32,12 +32,12 @@ The condition string must be composed of three values separated by spaces:
 
 ```py
 def my_callback(bar):
-	bar.text = "Done!"
+	bar.text = "Taking some time!"
 
 cond_half = Cond("percentage <- {50..56}", ColorSet.DARVIL, times=1) # only check once if the percentage is between 50 and 56
 cond_error = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
-cond_aiting = Cond("etime >= 10", callback=my_callback)
-mybar = PBar(conditions=(cond_half, cond_error, cond_aiting))
+cond_waiting = Cond("etime >= 10", callback=my_callback)
+mybar = PBar(conditions=(cond_half, cond_error, cond_waiting))
 ```
 
 Only using Cond to change the style of the bar:
