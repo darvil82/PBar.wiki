@@ -186,7 +186,7 @@ Note that it is possible to specify your own generators. If you want to, check o
 the [Content generators](https://github.com/DarviL82/PBar/wiki/Content-generators) page.
 
 ```py
-mybar = pbar.PBar(contentg=pbar.ContentGens.Center)
+mybar = pbar.PBar(contentg=pbar.ContentGens.center)
 ```
 
 
@@ -208,6 +208,8 @@ In order to control the way the bar behaves on the screen, use the next methods:
 - `PBar.draw()`:	Prints the progress bar on screen.
 - `PBar.step()`:	Add a specified step number to the first value in prange of the bar, then draw the bar.
 - `PBar.clear()`:	Clears the progress bar from the screen.
+
+### Other methods
 - `PBar.done()`:	Set the progress bar to 100% and draw it.
 - `PBar.computed_values()`:	Returns the computed position and size.
 
@@ -241,6 +243,7 @@ It is also possible to configure the bar from it's properties:
 	- `PBar.centered`
 - Read only
 	- `PBar.etime`
+	- `PBar.rtime`
 
 
 ### enabled
