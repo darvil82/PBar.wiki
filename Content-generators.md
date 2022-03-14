@@ -1,6 +1,6 @@
 A content generator is basically a callable that returns a string, which will be the representation of the progress indicator that will be drawn inside the progress bar. Using different content generators for a PBar object is easy; set the `contentg` property to the function that you want.
 
-The default content generators are available in the `pbar.ContentGens` class, which can be acceseed as normal properties.
+The default content generators are available in the `pbar.ContentGens` class, which can be accessed as normal properties.
 
 New custom generators may be implemented. These can be used by just specifying the function on the `contentg` property of the PBar object directly:
 
@@ -22,7 +22,7 @@ def left(bar: pbar.gen.BContentGenMgr) -> str:
 	)
 ```
 
-Which can be later be accessed throught `ContentGens.Left`.
+Which can be later be accessed thought `ContentGens.left`.
 
 ## Implementing a new generator
 
