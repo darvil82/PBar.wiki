@@ -1,8 +1,9 @@
-On the inside (well, and on the surface), this library is very simple. It esentially generates strings that contains some *'magic'* characters that are then printed to stdout (your beautiful terminal). So yeah, this is just a thing that generates text, and shows it, nice! Improved *Hello World*? Perhaps!
+On the inside (well, and on the surface), this library is very simple. It esentially generates strings that contains some _'magic'_ characters that are then printed to stdout (your beautiful terminal). So yeah, this is just a thing that generates text, and shows it, nice! Improved _Hello World_? Perhaps!
 
 Lets start of by explaining how the bar is generated, from the top to bottom.
 
 For instance, lets take this simple example in mind:
+
 ```py
 import pbar
 
@@ -13,6 +14,7 @@ b = pbar.PBar(
 
 b.draw()
 ```
+
 With the result:
 
 ![image](https://user-images.githubusercontent.com/48654552/145660683-6162d4ee-7609-4a12-b3bc-2bb274eb37f3.png)
@@ -22,12 +24,12 @@ This is the default bar with its formatset changed (so it displays text at the t
 In order to generate this element on the terminal, special terminal sequences were used, which tell the terminal to execute specific instructions like move the cursor position (used for positioning the bar), change the color (used for the colors that you see), and many more options. In order to look at this string printed to string in its raw form, we can call the `b._gen_bar()` method, which is the one that returns the main bar string that you see rendered by the terminal. This is it:
 
 <!-- I use the c++ lang just for better highlighting of the numbers -->
+
 ```c++
 \x1b[6;40f\x1b[38;2;255;255;255m┌\x1b[38;2;255;255;255m────────────────────\x1b[38;2;255;255;255m┐\x1b[7;40f\x1b[38;2;255;255;255m│                    \x1b[38;2;255;255;255m│\x1b[8;40f\x1b[38;2;255;255;255m└\x1b[38;2;255;255;255m────────────────────\x1b[38;2;255;255;255m┘\x1b[7;42f\x1b[38;2;21;242;141m█████\x1b[38;2;255;77;77m░░░░░░░░░░░░░\x1b[6;41f\x1b[38;2;255;255;255m(23/70)\x1b[8;50f\x1b[38;2;255;255;255m32%, (0.0s)\x1b[7;51f\x1b[38;2;255;255;255m
 ```
 
 Yeah... It might not be clear what is what at a first glance, let me also show it with each sequence on a line (@'s are spaces to make them visible):
-
 
 ```c++
 [6;40f		// move cursor to position X40 Y6, which is the top left corner of the bar
@@ -268,6 +270,7 @@ When clearing the bar, we esentially redraw it, but instead we use empty sets. W
 ```py
 b._gen_cleared_bar(*b._old_values)		# _old_values contains the old position, size, and formatset
 ```
+
 This returns (remember that @'s are spaces):
 
 ```c++
@@ -284,19 +287,18 @@ Hey, that was easy!
 
 As an important note, the bar is cleared at its old position (even if it is the same) each time the bar needs to draw. This allows the bar to move to any position without leaving its trace on screen.
 
-
 ## Positioning and size
 
 Both the position and size values need to be computed each time the bar draws, because the size of the terminal can change at any moment.
 
-For example, my bar has a position set to `("c", "c")`, which will move it exactly to the center of the terminal. It's also got a size of `(20, 1)`, so, 20 characters wide, and 1 character high. (Remember that these values represent the size of the *content* of the bar, not the total shape)
+For example, my bar has a position set to `("c", "c")`, which will move it exactly to the center of the terminal. It's also got a size of `(20, 1)`, so, 20 characters wide, and 1 character high. (Remember that these values represent the size of the _content_ of the bar, not the total shape)
 
 When drawing the bar, these values are computed into this:
 
-|   Value  |      User value      | Computed value |
-|:--------:|:--------------------:|:--------------:|
-| Position | ("c", "c")           | (47, 12)       |
-| Size     | (20, 1)              | (20, 1)        |
+|  Value   | User value | Computed value |
+| :------: | :--------: | :------------: |
+| Position | ("c", "c") |    (47, 12)    |
+|   Size   |  (20, 1)   |    (20, 1)     |
 
 You can see how the size remains unchanged. This is because the size doesn't need to be modified at all, because the bar can fit the current terminal size.
 
@@ -314,7 +316,7 @@ We need to make sure the offset of the size of the bar is applied to the positio
 
 > The bar can actually be displayed like this by setting it's `centered` property to `False`.
 
-We also need to make sure the bar is *always* inside the terminal, this means that, if the position supplied exceeds the size of the terminal, we need to account with that and make sure the bar is inside.
+We also need to make sure the bar is _always_ inside the terminal, this means that, if the position supplied exceeds the size of the terminal, we need to account with that and make sure the bar is inside.
 
 Checking the size is important too, because, if the size of the bar is larger than the terminal, we need to limit the maximum size of the bar.
 
@@ -324,14 +326,12 @@ Lets now try with these values:
 
 ![image](https://user-images.githubusercontent.com/48654552/145685580-91e2d84a-92ea-4195-83cf-8bb66895d53c.png)
 
-|   Value  |      User value      | Computed value |
-|:--------:|:--------------------:|:--------------:|
-| Position | ("center", "center") | (47, 12)       |
-| Size     | (-1, -1)             | (112, 21)      |
+|  Value   |      User value      | Computed value |
+| :------: | :------------------: | :------------: |
+| Position | ("center", "center") |    (47, 12)    |
+|   Size   |       (-1, -1)       |   (112, 21)    |
 
 Remember that negative size values will set the size to the space between the edge of the terminal, and the bar. `-1` will basically set it's size to the maximum possible (The size of the terminal).
-
-
 
 ## Handling screen buffer scrolling
 
@@ -341,35 +341,27 @@ https://user-images.githubusercontent.com/48654552/148692560-87e005f7-076a-48cc-
 
 In order to accomplish this, several tricks were used. The bar always appears at an absolute position on the terminal, this means that, if the terminal is scrolled, another copy of the bar will appear under the old one, leaving traces of it, which looks really bad. In order to avoid this problem, we would need to find a way to tell the buffer scrolled, and if so, we could make the bar to clear itself the number of lines scrolled down, and then redraw it.
 
-
 ### Overriding `sys.stdout`
 
 The first idea was to override `sys.stdout` with our own object, which would detect any newlines (`\n`, `\v`, `\f`) sent to it. It would also get the position of the cursor on the terminal, which is actually what lets us know if the cursor is at the bottom of the terminal.
 
 > **TLDR:** If the cursor is at the bottom of the terminal, and a newline was sent, this means the buffer scrolled.
 
-This object only checks for scrolling when it detects a newline, but it can be configured to check with *any* string sent to print. This is obviously slower to run. The property is `pbar.utils.Stdout.always_check` (`False` by default).
-
+This object only checks for scrolling when it detects a newline, but it can be configured to check with _any_ string sent to print. This is obviously slower to run. The property is `pbar.utils.Stdout.always_check` (`False` by default).
 
 ### Telling each bar to redraw
 
 Since there can be multiple bars on screen at any time, our stdout needs to tell all of them to redraw.
 
-When a new bar is initialized, a callback is added to our stdout, which will be called each time our new stdout detects the buffer scrolled down. This callback function will just clear and redraw the bar with the vertical offset specified by the caller (which is our stdout). The offset is the amount of lines that scrolled down.
-
-You can actually add any callback:
-
-```py
-@pbar.utils.Stdout.add_trigger
-def my_callback(count: int):
-	# Your code!
-```
+When a new bar is initialized, our bar is saved by the Stdout class, which will call the `bar._redraw_with_offset` method each time our new stdout detects the buffer scrolled down. This method will just clear and redraw the bar with the vertical offset specified by the caller (which is our stdout). The offset is the amount of lines that scrolled down.
 
 This is what each bar does when initializing, as mentioned before:
 
 ```py
-utils.Stdout.add_trigger(lambda c: PBar._redraw_with_offset(self, c))
+utils.Stdout.add_trigger(self)
 ```
+
+The bars are stored as weak references, so bars can still be garbage collected.
 
 ### Setting an scroll limit for the screen
 
