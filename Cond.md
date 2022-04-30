@@ -1,6 +1,5 @@
 Apply different customization options to a bar, or call a callback if the condition supplied succeeds.
 
-
 ### Function arguments
 
 - **condition (required)**: string of the form `attrib operator value`
@@ -10,7 +9,6 @@ Apply different customization options to a bar, or call a callback if the condit
 - **contentg**: BContentGen to apply to the bar
 - **callback**: The callback function that will be called with the PBar object that will use this Cond.
 - **times**: The maximum number of times the condition will be checked. `-1` (or any negative number) will make the condition be checked any number of times.
-
 
 #### The condition format
 
@@ -26,16 +24,14 @@ The condition string must be composed of three values separated by spaces:
 
 > All string comparisons are case insensitive.
 
-
-
 ### Examples
 
 ```py
 def my_callback(bar):
 	bar.text = "Taking some time!"
 
-cond_half = Cond("percentage <- {50..56}", ColorSet.DARVIL, times=1) # only check once if the percentage is between 50 and 56
-cond_error = Cond("text == 'error'", ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
+cond_half = Cond("percentage <- {50..56}", colorset=ColorSet.DARVIL, times=1) # only check once if the percentage is between 50 and 56
+cond_error = Cond("text == 'error'", colorset=ColorSet.ERROR, formatset=FormatSet.TITLE_SUBTITLE)
 cond_waiting = Cond("etime >= 10", callback=my_callback)
 mybar = PBar(conditions=(cond_half, cond_error, cond_waiting))
 ```

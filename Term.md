@@ -5,7 +5,6 @@ In order to display all the simple graphics that you see on the terminal, this l
 Strings which are basically the terminal escape sequences.
 For more information, please check the documentation available. [Microsoft documentation.](https://docs.microsoft.com/windows/console/console-virtual-terminal-sequences)
 
-
 ## Methods
 
 Functions to provide an easier way to generate sequences.
@@ -22,26 +21,28 @@ Functions to provide an easier way to generate sequences.
 - `Term.scroll()`: Scroll the terminal buffer. Supports negative numbers.
 - `Term.fill()`: Fill the terminal screen with the character specified.
 - `Term.set_scroll_limit()`: Set the vertical scroll limit of the terminal. When the cursor reaches this limit, it will scroll the screen buffer up.
-- `Term.SeqMgr()`: Context manager for alternating different terminal sequences.
+- `Term.terminal_manager()`: Context manager for alternating different terminal sequences.
 - `Term.style_format()`: Add format to the string supplied by wrapping text with special characters and sequences:
 
-	- Text formatting:
-		- `*`: Bold.
-		- `_`: Italic.
-		- `~`: Strikethrough.
-		- `-`: Underline.
-		- `´`: Blink.
-		- `|`: Invert.
-		- `#`: Dim.
-		- `@`: Invisible.
+  - Text formatting:
 
-	- Text coloring:
-		- Specify a color by using the `<[mode=]color>` syntax.
-		- `mode` should be `fg` (foreground) or `bg` (background). Use this to decide where to apply the color.
-		- `color` can be be specified by typing a HTML color name, comma separated RGB values, or a hex string (including `#`).
-		- Use `<reset>` to reset the text formatting.
+    - `*`: Bold.
+    - `_`: Italic.
+    - `~`: Strikethrough.
+    - `-`: Underline.
+    - `´`: Blink.
+    - `|`: Invert.
+    - `#`: Dim.
+    - `@`: Invisible.
 
-	> **Note:** Some of this sequences might not work properly on some terminal emulators.
+  - Text coloring:
+    - Specify a color by using the `<[mode=]color>` syntax.
+    - `mode` should be `fg` (foreground) or `bg` (background). Use this to decide where to apply the color.
+    - `color` can be be specified by typing a HTML color name, comma separated RGB values, or a hex string (including `#`).
+    - Use `<reset>` to reset the text formatting.
 
-	> **Note:** When disabling `Dim`, bold will also be disabled.
+  > **Note:** Some of this sequences might not work properly on some terminal emulators.
+
+  > **Note:** When disabling `Dim`, bold will also be disabled.
+
 - `Term.flash()`: Flashes the terminal screen. The number of screen flashes and the delay between them can be specified.
